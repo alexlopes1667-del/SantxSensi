@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SANTX SENSI</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+  height:100vh;
+  background: radial-gradient(circle at top, #7a0000, #000 70%);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  overflow:hidden;
+}
+
+/* ===== BRUMAS (BUSH) ===== */
+.bush{
+  position:absolute;
+  width:400px;
+  height:400px;
+  background:radial-gradient(circle, rgba(255,0,0,.25), transparent 70%);
+  filter:blur(80px);
+  animation: bushMove 18s infinite alternate ease-in-out;
+}
+
+.bush:nth-child(1){ top:-100px; left:-100px; animation-duration:22s;}
+.bush:nth-child(2){ bottom:-120px; right:-120px; animation-duration:26s;}
+.bush:nth-child(3){ top:40%; left:60%; animation-duration:30s;}
+
+@keyframes bushMove{
+  0%{ transform:translate(0,0) scale(1);}
+  50%{ transform:translate(60px,-40px) scale(1.1);}
+  100%{ transform:translate(-40px,60px) scale(1);}
+}
+
+/* ===== PARTÍCULAS ===== */
+.particles::before{
+  content:"";
+  position:absolute;
+  inset:-50%;
+  background:
+    radial-gradient(circle, rgba(255,0,0,.35) 2px, transparent 3px);
+  background-size:80px 80px;
+  animation: particles 20s linear infinite;
+  opacity:.5;
+}
+
+@keyframes particles{
+  from{ transform:translateY(0);}
+  to{ transform:translateY(-200px);}
+}
+
+/* ===== RAIOS ===== */
+.lightning{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(120deg,
+    transparent 48%,
+    rgba(255,0,0,.35) 50%,
+    transparent 52%);
+  animation: lightning 5s infinite;
+  opacity:0;
+}
+
+@keyframes lightning{
+  0%{opacity:0;}
+  45%{opacity:0;}
+  50%{opacity:1;}
+  55%{opacity:0;}
+  100%{opacity:0;}
+}
+
+/* ===== TELA ===== */
+.screen{
+  position:relative;
+  width:100%;
+  max-width:420px;
+  text-align:center;
+  animation: enter 1.2s ease forwards;
+}
+
+@keyframes enter{
+  from{opacity:0; transform:scale(.9) translateY(40px);}
+  to{opacity:1; transform:scale(1) translateY(0);}
+}
+
+/* ===== LOGO ===== */
+.logo{
+  font-size:54px;
+  font-weight:900;
+  color:#ff2a2a;
+  text-shadow:
+    0 0 10px rgba(255,0,0,.6),
+    0 0 25px rgba(255,0,0,.4);
+  margin-bottom:10px;
+  animation: logoFloat 3s infinite ease-in-out;
+}
+
+@keyframes logoFloat{
+  0%{ transform:translateY(0);}
+  50%{ transform:translateY(-6px);}
+  100%{ transform:translateY(0);}
+}
+
+.logo span{
+  display:block;
+  font-size:60px;
+}
+
+.sub{
+  color:#ff6b6b;
+  letter-spacing:4px;
+  margin-bottom:35px;
+  opacity:.85;
+}
+
+/* ===== BOX ===== */
+.box{
+  background:rgba(0,0,0,.92);
+  border-radius:28px;
+  padding:38px 26px;
+  border:2px solid rgba(255,0,0,.6);
+  box-shadow:
+    0 0 25px rgba(255,0,0,.5),
+    inset 0 0 20px rgba(255,0,0,.25);
+  animation: boxBreath 3s infinite ease-in-out;
+}
+
+@keyframes boxBreath{
+  0%{ transform:scale(1);}
+  50%{ transform:scale(1.015);}
+  100%{ transform:scale(1);}
+}
+
+/* ===== INPUT ===== */
+.input{
+  width:100%;
+  padding:18px;
+  border-radius:18px;
+  border:2px solid rgba(255,0,0,.6);
+  background:#000;
+  color:#fff;
+  font-size:18px;
+  text-align:center;
+  outline:none;
+  margin-bottom:24px;
+}
+
+/* ===== BOTÃO ===== */
+.btn{
+  width:100%;
+  padding:18px;
+  border-radius:22px;
+  border:none;
+  font-size:20px;
+  font-weight:bold;
+  color:#fff;
+  background:linear-gradient(135deg,#ff2a2a,#8b0000);
+  cursor:pointer;
+  box-shadow:
+    0 0 20px rgba(255,0,0,.8),
+    0 0 40px rgba(255,0,0,.5);
+  animation: btnLive 1.6s infinite ease-in-out;
+}
+
+@keyframes btnLive{
+  0%{ transform:scale(1);}
+  50%{ transform:scale(1.06);}
+  100%{ transform:scale(1);}
+}
+
+.error{
+  margin-top:15px;
+  color:#ff4d4d;
+  display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bush"></div>
+<div class="bush"></div>
+<div class="bush"></div>
+<div class="particles"></div>
+<div class="lightning"></div>
+
+<div class="screen" id="screen">
+  <div class="logo">
+    SANTX
+    <span>SENSI 🩸</span>
+  </div>
+
+  <div class="sub">AIM PRECISION</div>
+
+  <div class="box">
+    <input class="input" type="password" id="senha" placeholder="Digite a senha">
+    <button class="btn" onclick="entrar()">ACESSAR SISTEMA</button>
+    <div class="error" id="erro">Senha incorreta</div>
+  </div>
+</div>
+
+<script>
+const SENHA = "Santx10";
+
+function entrar(){
+  if(senha.value === SENHA){
+    screen.style.opacity = "0";
+    screen.style.transform = "scale(1.08)";
+    setTimeout(()=>{
+      alert("Bem-vindo ao sistema 🔓");
+    },800);
+  }else{
+    erro.style.display="block";
+  }
+}
+</script>
+
+</body>
+</html>
